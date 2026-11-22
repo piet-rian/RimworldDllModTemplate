@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<loadFolders>
+  <v1.7>
+    <li>/</li>
+    <li>1.7/Core</li>
+    <!-- <li IfModActive="Ludeon.RimWorld.Ideology">1.7/Ideology</li> -->
+    <!-- <li IfModNotActive="Ludeon.RimWorld.Ideology">...</li> -->
+  </v1.7>
+</loadFolders>
