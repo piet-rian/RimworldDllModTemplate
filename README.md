@@ -25,6 +25,12 @@ Windows に .NET 10 SDK、RimWorld 1.7、[Harmony](https://steamcommunity.com/sh
 
 DLL は `1.7/Core/Assemblies` に出力されます。ゲームの `Mods` に Mod 用フォルダを作り、`About`、`1.7`、`Sounds`、`Textures`、`LoadFolders.xml`、`LICENSE`、`NOTICE.md` をコピーします。再配置時は同じ Mod のフォルダを入れ替えます。ゲーム内で Harmony と作成した Mod を有効にすると、サンプルの Postfix が実行されたことをログで確認できます。
 
-## ライセンス
+## NOTICE
 
-[BSD 3-Clause](LICENSE) を適用します。派生 Mod で利用する素材やライブラリの情報は [NOTICE.md](NOTICE.md) に追記してください。
+<!-- 本テンプレートおよび本テンプレートから作成されたModで共通(この記載は派生先で消す) -->
+
+本Modは [BSD 3-Clause “New” or “Revised” License](LICENSE) [(日本語参考訳)](https://licenses.opensource.jp/BSD-3-Clause/BSD-3-Clause.html) で提供されています。
+
+ただし、使用している各種素材についてはライセンスが異なる場合があります。[NOTICE.md](NOTICE.md) に謝辞と共に使用している素材・ライブラリを記載してありますので、そちらから詳細を確認してください。
+
+プルリクエストおよびイシューについては [リポジトリに対する各種貢献についての指針](https://github.com/piet-rian/.github/blob/main/CONTRIBUTING.md) を参照した上でお願いします。
