@@ -25,6 +25,14 @@ Windows に .NET 10 SDK、RimWorld 1.7、[Harmony](https://steamcommunity.com/sh
 
 DLL は `1.7/Core/Assemblies` に出力されます。ゲームの `Mods` に Mod 用フォルダを作り、`About`、`1.7`、`Sounds`、`Textures`、`LoadFolders.xml`、`LICENSE`、`NOTICE.md` をコピーします。再配置時は同じ Mod のフォルダを入れ替えます。ゲーム内で Harmony と作成した Mod を有効にすると、サンプルの Postfix が実行されたことをログで確認できます。
 
+ビルドとコピーの後、通常起動で使う Mod フォルダを指定して配布物を照合します。
+
+```powershell
+.\Test-ModDeployment.ps1 -ModDirectory 'D:\Games\RimWorld\Mods\MyMod'
+```
+
+配布元の DLL・XML を SHA-256 で照合し、配置先に欠落や不一致があればエラーになります。古いファイルを残さないよう、再配置時は上記の手順でフォルダを入れ替えてください。
+
 ## NOTICE
 
 <!-- 本テンプレートおよび本テンプレートから作成されたModで共通(この記載は派生先で消す) -->
