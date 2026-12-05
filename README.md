@@ -33,7 +33,7 @@ DLL は `1.7/Core/Assemblies` に出力されます。ゲームの `Mods` に Mo
 .\Test-ModDeployment.ps1 -ModDirectory 'D:\Games\RimWorld\Mods\MyMod'
 ```
 
-配布元の DLL・XML を SHA-256 で照合し、配置先に欠落や不一致があればエラーになります。古いファイルを残さないよう、再配置時は上記の手順でフォルダを入れ替えてください。
+配布元の DLL・XML を SHA-256 で照合し、配置先に欠落、内容の不一致、配布元にない旧 DLL・XML があればエラーになります。古いファイルを残さないよう、再配置時は上記の手順でフォルダを入れ替えてください。
 
 ## NOTICE
 

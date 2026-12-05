@@ -25,21 +25,33 @@ if ($assemblies.Count -eq 0) {
     throw "Build the Mod first. No DLLs found in: $assembliesPath"
 }
 
-$files = @(
-    $metadata = Join-Path $sourceRoot 'LoadFolders.xml'
-    Get-Item -LiteralPath $metadata
-    foreach ($folderName in 'About', '1.7', 'Sounds', 'Textures') {
-        $folderPath = Join-Path $sourceRoot $folderName
+$loadFoldersPath = Join-Path $sourceRoot 'LoadFolders.xml'
+if (-not (Test-Path -LiteralPath $loadFoldersPath -PathType Leaf)) {
+    throw "Source LoadFolders.xml is missing: $loadFoldersPath"
+}
+
+function Get-ModFiles([string]$root) {
+    $loadFolders = Join-Path $root 'LoadFolders.xml'
+    if (Test-Path -LiteralPath $loadFolders -PathType Leaf) {
+        Get-Item -LiteralPath $loadFolders
+    }
+
+    foreach ($folderName in 'About', '1.7', 'Sounds', 'Textures', 'Assemblies', 'Defs', 'Languages', 'Patches') {
+        $folderPath = Join-Path $root $folderName
         if (Test-Path -LiteralPath $folderPath -PathType Container) {
             Get-ChildItem -LiteralPath $folderPath -Recurse -File |
                 Where-Object { $_.Extension -in '.dll', '.xml' }
         }
     }
-)
+}
 
+$files = @(Get-ModFiles $sourceRoot)
 $sourcePrefix = $sourceRoot + [IO.Path]::DirectorySeparatorChar
-$failures = foreach ($file in $files) {
+$destinationPrefix = $destinationRoot + [IO.Path]::DirectorySeparatorChar
+$expectedPaths = [Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)
+$failures = @(foreach ($file in $files) {
     $relativePath = $file.FullName.Substring($sourcePrefix.Length)
+    [void]$expectedPaths.Add($relativePath)
     $deployedPath = Join-Path $destinationRoot $relativePath
     if (-not (Test-Path -LiteralPath $deployedPath -PathType Leaf)) {
         "Missing: $relativePath"
@@ -51,7 +63,14 @@ $failures = foreach ($file in $files) {
     if ($sourceHash -ne $deployedHash) {
         "Hash mismatch: $relativePath"
     }
-}
+})
+
+$failures += @(foreach ($file in Get-ModFiles $destinationRoot) {
+    $relativePath = $file.FullName.Substring($destinationPrefix.Length)
+    if (-not $expectedPaths.Contains($relativePath)) {
+        "Unexpected: $relativePath"
+    }
+})
 
 if ($failures) {
     throw ("Deployment verification failed: $destinationRoot" + [Environment]::NewLine +
