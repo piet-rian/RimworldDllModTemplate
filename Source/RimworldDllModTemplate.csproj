@@ -5,8 +5,8 @@
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <DebugType>embedded</DebugType>
     <GenerateDependencyFile>false</GenerateDependencyFile>
-    <RimWorldDir Condition="'$(RimWorldDir)' == ''">$(MSBuildProgramFiles32)/Steam/steamapps/common/RimWorld</RimWorldDir>
-    <HarmonyDir Condition="'$(HarmonyDir)' == ''">$(MSBuildProgramFiles32)/Steam/steamapps/workshop/content/294100/2009463077</HarmonyDir>
+    <RimWorldDir Condition="'$(RimWorldDir)' == ''">/mnt/c/Program Files (x86)/Steam/steamapps/common/RimWorld</RimWorldDir>
+    <HarmonyDir Condition="'$(HarmonyDir)' == ''">/mnt/c/Program Files (x86)/Steam/steamapps/workshop/content/294100/2009463077</HarmonyDir>
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="Assembly-CSharp" HintPath="$(RimWorldDir)/Assembly-CSharp.dll" Private="false" />
@@ -15,6 +15,6 @@
     <Reference Include="0Harmony" HintPath="$(HarmonyDir)/1.7/Assemblies/0Harmony.dll" Private="false" />
   </ItemGroup>
   <Target Name="CheckGameReferences" BeforeTargets="ResolveAssemblyReferences">
-    <Error Condition="'%(Reference.HintPath)' != '' and !Exists('%(Reference.HintPath)')" Text="Reference DLL not found: %(Reference.HintPath). Set RimWorldDir and HarmonyDir to the installation directories." />
+    <Error Condition="'%(Reference.HintPath)' != '' and !Exists('%(Reference.HintPath)')" Text="Reference DLL not found: %(Reference.HintPath). Pass Linux paths with --rimworld-dir/--harmony-dir or set RIMWORLD_DIR/HARMONY_DIR." />
   </Target>
 </Project>

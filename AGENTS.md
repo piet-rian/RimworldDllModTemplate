@@ -1,9 +1,9 @@
 # C# の診断
 
-リポジトリルートで、`--include` に変更した C# ファイルのパスを指定して診断します。
+作業前に `../RIMWORLD_GUIDE.md` の「C# の診断」を確認します。このプロジェクトでは、リポジトリルートで変更した C# ファイルのパスを `--include` に指定します。
 
-```powershell
+```bash
 dotnet format style Source/RimworldDllModTemplate.csproj --include Source/TemplateMod.cs --severity info --verify-no-changes
 ```
 
-自動修正できる場合は、`--verify-no-changes` を外し、`--diagnostics` に修正対象の診断 ID を指定します。修正後は差分を確認し、診断と `./build.ps1` を実行します。IDE0130 の修正で名前空間を変更した場合は、XML Def に旧名前空間を含む型名参照があれば更新します。
+修正後は上記の診断と `./build-and-deploy.sh` を実行します。

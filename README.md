@@ -11,33 +11,37 @@ RimWorld 1.7 向けの XML・C# Mod テンプレートです。.NET 10 と Harmo
 
 ## ビルドと配置
 
-Windows に .NET 10 SDK、RimWorld 1.7、[Harmony](https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077) をインストールし、PowerShell で実行します。
+WSL/Linux に .NET 10 SDK をインストールしてください。RimWorld 1.7 と [Harmony](https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077) は Windows Steam にインストールし、WSL から `/mnt/c/...` のように参照できる状態にします。既定値は標準 Steam 配置です。
 
-```powershell
-.\build.ps1
+```bash
+./build-and-deploy.sh
 ```
 
-標準の Steam 配置以外では、RimWorld 本体と Harmony Mod のルートを指定します。
+スクリプトは整形チェック、Release ビルド、Windows 側の `RimWorld/Mods/RimworldDllModTemplate` への同期、配置検証を順に実行します。RimWorld 本体・Harmony・配置先は環境変数または引数で変更できます。
 
-```powershell
-.\build.ps1 -RimWorldDir 'D:\Games\RimWorld' -HarmonyDir 'D:\Games\RimWorld\Mods\HarmonyMod'
+```bash
+RIMWORLD_DIR='/mnt/d/SteamLibrary/steamapps/common/RimWorld' \
+HARMONY_DIR='/mnt/d/SteamLibrary/steamapps/workshop/content/294100/2009463077' \
+MOD_DIR='/mnt/d/SteamLibrary/steamapps/common/RimWorld/Mods/MyMod' ./build-and-deploy.sh
+
+./build-and-deploy.sh --rimworld-dir '/mnt/d/SteamLibrary/steamapps/common/RimWorld' \
+  --harmony-dir '/mnt/d/SteamLibrary/steamapps/workshop/content/294100/2009463077' \
+  --mod-dir '/mnt/d/SteamLibrary/steamapps/common/RimWorld/Mods/MyMod'
 ```
 
-DLL は `1.7/Core/Assemblies` に出力されます。ゲームの `Mods` に Mod 用フォルダを作り、`About`、`1.7`、`Sounds`、`Textures`、`LoadFolders.xml`、`LICENSE`、`NOTICE.md` をコピーします。再配置時は同じ Mod のフォルダを入れ替えます。ゲーム内で Harmony と作成した Mod を有効にすると、サンプルの Postfix が実行されたことをログで確認できます。
+DLL は `1.7/Core/Assemblies` に出力されます。配置時は `About`、`1.7`、`Sounds`、`Textures` と `LoadFolders.xml`、`LICENSE`、`NOTICE.md` を同期します。同期対象フォルダー内に配布元にないファイルがある場合は削除されます。ビルドに失敗した場合は配置しません。
 
-ビルド結果には成否と、生成された詳細ログのパスが表示されます。整形チェックで止まった場合は、コンソールの診断を確認してください。
+配置済み Mod は個別に検証できます。
 
-ビルドとコピーの後、通常起動で使う Mod フォルダを指定して配布物を照合します。
-
-```powershell
-.\Test-ModDeployment.ps1 -ModDirectory 'D:\Games\RimWorld\Mods\MyMod'
+```bash
+./verify-deployment.sh '/mnt/c/Program Files (x86)/Steam/steamapps/common/RimWorld/Mods/RimworldDllModTemplate'
 ```
 
-配布元の DLL・XML を SHA-256 で照合し、配置先に欠落、内容の不一致、配布元にない旧 DLL・XML があればエラーになります。古いファイルを残さないよう、再配置時は上記の手順でフォルダを入れ替えてください。
+配置先の DLL・XML を配布元と照合し、欠落、内容の不一致、配布元にない旧 DLL・XML を検出します。
 
 ## NOTICE
 
-<!-- 本テンプレートおよび本テンプレートから作成されたModで共通(この記載は派生先で消す) -->
+<!-- NOTECCE部は本テンプレートおよび本テンプレートから作成されたModで共通(消さない) -->
 
 本Modは [BSD 3-Clause “New” or “Revised” License](LICENSE) [(日本語参考訳)](https://licenses.opensource.jp/BSD-3-Clause/BSD-3-Clause.html) で提供されています。
 
